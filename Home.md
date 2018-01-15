@@ -78,7 +78,7 @@ sunflowers 5.60435e-05
 roses 9.38218e-07
 ```
 
-Boo, that was *not* a dandelion. More like a cologne bottle with a... thing. But that wasn't in our classes.
+**Boo**, that was *not* a dandelion. More like a cologne bottle with a... flower thing. But that wasn't in our classes and Transfer Learning isn't magic.
 
 ## 2nd: Getting a better retrained model
 
