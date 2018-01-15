@@ -1,4 +1,4 @@
-These are suggested steps for the PyLadies Transfer Learning workshop.
+# Welcome to the Transfer Learning 101 workshop.
 
 It is meant to get you started with two tools: a functional retraining script and Tensorboard to observe what that training is doing.
 
@@ -7,19 +7,25 @@ Follow these steps... or tinker as you will and ask away. Up to you!
 ## 1st step
 
 Retraining an ImageNet-trained model on our new dataset!
-Check that:
-* You have downloaded a new dataset (flowers) 
-* You have extracted the tar file into tf_files, so now you have:
-```
-tf_files
-   -flower_photos
-     --daisy
-     --dandelion
-     --...
-```
-* You have downloaded a compressed model into tf_files/models
 
-1. You are ready to simply launch a first retraining with: 
+Check that:
+
+* You have downloaded a compressed [Mobilenets](https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet_v1.md) model into tf_files/models. We can work with the highest accuracy one: [this one](http://download.tensorflow.org/models/mobilenet_v1_1.0_224_2017_06_14.tar.gz). **No need to extract it.**
+
+* You have downloaded a new dataset: [flowers](http://download.tensorflow.org/example_images/flower_photos.tgz) 
+* You have extracted the tar file into tf_files/, so now you have the following "one-folder-per-class" structure:
+
+```
+tf_files/
+   flower_photos/
+     daisy/
+        image97999.jpg
+        ... 
+     dandelion/
+     ...
+```
+
+1. Launch a first retraining with: 
 `sh/retrain.sh`
 2. And fire up Tensorboard from another terminal with: 
 `tensorboard --logdir=tf_files/training_summaries`
@@ -53,6 +59,10 @@ python -m scripts.label_image \
 ```
 
 Try to break it: what happens with a plush flower? Does it still count? There are a few edge cases in `tf_files/unseen_data` to get you started - do look for your own!
+
+Let's mess with our model with this hideous thing:
+
+![all_shades_of_kitsch](https://github.com/ividal/TransferLearning/blob/master/tf_files/unseen_data/plastic_kitsch_daisy_thing.jpg)
 
 ```sh
 python -m scripts.label_image \
