@@ -4,7 +4,7 @@ It is meant to get you started with two tools: a functional retraining script an
 
 Follow these steps... or tinker as you will and ask away. Up to you!
 
-## First step
+## 1st step
 
 Retraining an ImageNet-trained model on our new dataset!
 Check that:
