@@ -27,9 +27,28 @@ tf_files/
 
 1. Launch a first retraining with: 
 `sh/retrain.sh`
+
+or if using windows:
+```
+python -m scripts.retrain \
+  --bottleneck_dir=tf_files/bottlenecks \
+  --model_dir=tf_files/models \
+  --summaries_dir=tf_files/training_summaries/"label" \
+  --output_graph="tf_files/retrained_graph_1.0.pb" \
+  --output_labels=tf_files/retrained_labels.txt \
+  --architecture="mobilenet_v1_1.0_224" \
+  --image_dir=tf_files/flower_photos \
+  --testing_percentage=10 \
+  --how_many_training_steps=500 \
+  --learning_rate=0.01\
+  --train_batch_size=128 \
+  --optimizer_name="sgd"
+```
 2. And fire up Tensorboard from another terminal with: 
 `tensorboard --logdir=tf_files/training_summaries`
 3. Open your browser and go to http://localhost:6006 and you'll see what your training looks like. We'll go over the interesting bits together. Keep it open for the rest of the workshop.
+
+
 
 ### Did it work?
 
