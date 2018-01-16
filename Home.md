@@ -4,7 +4,7 @@ It is meant to get you started with two tools: a functional retraining script an
 
 Follow these steps... or tinker as you will and ask away. Up to you!
 
-## 1st step: check your paths
+## 1. Check your paths
 
 * You have cloned (or downloaded and unzipped) the code in this repo. Notice the root folder will be TransferLearning (i.e. the parent of tf_files).
 
@@ -25,7 +25,7 @@ tf_files/
 
 ***
 
-## Check the code and installed dependencies
+## 2. Check the code and installed dependencies
 
 ### Linux and Mac users
 
@@ -62,7 +62,7 @@ python -m retrain \
 
 
 
-## Test this initial training against a new image
+## 3. Test this initial training against a new image
 
 Sanity check: does your new model recognize images that were in its own training set?
 ```sh
@@ -113,19 +113,19 @@ roses 9.38218e-07
 
 **Boo**, that was *not* a dandelion. More like a cologne bottle with a... flower thing. But that wasn't in our classes and Transfer Learning isn't magic.
 
-## 2nd: Getting a better retrained model
+## 4. The fun begins: tweaking and getting a better retrained model
 
 Change parameters (including the name of your output) in `sh/retrain.sh`. 
 Observe your progress on Tensorboard, which usually you can see with your browser in [http://localhost:6006](http://localhost:6006)
 
 :warning: **Remember:**
-* Change one parameters at a time, so you have a baseline.
+* Change one parameter at a time, so you have a baseline.
 * Perhaps name your model with each experiment, so you'll be able to find it in Tensorboard.
 
 ### Tweak what and how?
 
-Open `sh/retrain.sh`
-You should see several parameters you can pass the retraining script. 
+#### [Linux/Mac users]
+Open `sh/retrain.sh`  You should see several parameters you can pass the retraining script. 
 
 ```sh
 # 224, 192, 160 or 128
@@ -143,6 +143,9 @@ STEPS=500
 LABEL="baseline"#"bs_$BATCH_SIZE-lr_$LEARNING_RATE-opt_$OPTIMIZER"
 
 ```
+
+#### [Windows users] 
+Edit directly the parameters (--learning_rate=..., --batch_size=...) in the command from above (that python -m script.retrain...).
 
 ### Training steps ###
 A sensible value is 400.
