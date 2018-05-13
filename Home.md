@@ -29,12 +29,14 @@ tf_files/
 
 ### Linux and Mac users
 
-1 - Linux and Mac users) Launch a first retraining with: 
+Launch a first retraining with: 
 `sh/retrain.sh`
 
 
 ### Windows users:
-1 - Windows users) Do not launch sh/retrain.sh. Instead, you will want to modify the parameters directly on this command for every experiment and use it directly to launch the training.
+Do not launch sh/retrain.sh. Instead:
+* if you are using Windows 10 or Windows + cygwin, launch `sh\retrain.bat` (thanks to [onomatopeia](https://github.com/onomatopeia/TransferLearning/wiki) for this).
+* for any other Windows setup, if sh\retrain.bat fails, try the following instead:
 
 :warning: Assuming you downloaded the repo code into C:\TransferLearning (modify according to your real path):
 
@@ -54,12 +56,14 @@ python -m retrain \
 --optimizer_name="sgd"
 ```
 
+In any case, you will want to modify the parameters (e.g. value for learning_rate of how_many_training_steps) on this command for every experiment and use it directly to launch the training.
+
+
 ### Continuation for all Linux, Mac and Windows:
 
 2) Start up Tensorboard from another terminal with: 
 `tensorboard --logdir=tf_files/training_summaries`
 3) Open your browser and go to http://localhost:6006 and you'll see what your training looks like. We'll go over the interesting bits together. Keep it open for the rest of the workshop.
-
 
 
 ## 3. Test this initial training against a new image
@@ -145,7 +149,33 @@ LABEL="baseline"#"bs_$BATCH_SIZE-lr_$LEARNING_RATE-opt_$OPTIMIZER"
 ```
 
 #### [Windows users] 
-Edit directly the parameters (--learning_rate=..., --batch_size=...) in the command from above (that python -m script.retrain...).
+Edit directly the parameters (--learning_rate=..., --batch_size=...) in either:
+
+* `sh\retrain.bat` 
+* or the command from above (that python -m script.retrain...).
+
+**Windows retrain.bat option**
+
+If you are using [onomatopeia](https://github.com/onomatopeia/TransferLearning/wiki)'s `sh\retrain.bat`:
+
+Open `sh/retrain.bat`  You should see several parameters you can pass the retraining script. `REM` command starts the comment. `SET VARIABLE=VALUE` is used to set `VARIABLE` with the `VALUE`.
+```
+REM 224, 192, 160 or 128
+SET IMAGE_SIZE=224
+
+REM 1.0, 0.75, 0.50 or 0.25
+SET WIDTH=1.0
+
+REM adam or sgd
+SET "OPTIMIZER=sgd"
+SET LEARNING_RATE=0.01
+SET BATCH_SIZE=128
+SET TEST_PERC=5
+SET STEPS=500
+SET LABEL="bs_%BATCH_SIZE%-lr_%LEARNING_RATE%-opt_%OPTIMIZER%"
+
+```
+
 
 ### Training steps ###
 A sensible value is 400.
