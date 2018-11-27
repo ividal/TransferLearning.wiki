@@ -19,3 +19,6 @@ git checkout workshop_start
 If you get stuck, you can always checkout the next commit on branch ["workshop"](https://github.com/ividal/TransferLearning/commits/workshop) and carry on from there.
 
 Notice there have been major changes in the last few months in the Tensorflow front. Keras is not the recommended API to use, so we'll use tensorflow.keras as much as possible and export the models to Tensorflow so they can be used with Tensorflow Serving, TFLite, etc.
+
+A good place to start is the [Tensorflow Guide](https://www.tensorflow.org/guide/). Notice the first recommendation, the tf.Keras API: that's where we'll start today.
+
