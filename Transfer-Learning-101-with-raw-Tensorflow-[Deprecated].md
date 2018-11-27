@@ -4,7 +4,11 @@ It is meant to get you started with two tools: a functional retraining script an
 
 Follow these steps... or tinker as you will and ask away. Up to you!
 
-## 1. Check your paths
+## 1. Checkout the tag 1.0: 
+```sh
+git checkout 1.0
+```
+## 2. Check your paths
 
 * You have cloned (or downloaded and unzipped) the code in this repo. Notice the root folder will be TransferLearning (i.e. the parent of tf_files).
 
@@ -25,7 +29,7 @@ tf_files/
 
 ***
 
-## 2. Check the code and installed dependencies
+## 3. Check the code and installed dependencies
 
 ### Linux and Mac users
 
@@ -66,7 +70,7 @@ In any case, you will want to modify the parameters (e.g. value for learning_rat
 3) Open your browser and go to http://localhost:6006 and you'll see what your training looks like. We'll go over the interesting bits together. Keep it open for the rest of the workshop.
 
 
-## 3. Test this initial training against a new image
+## 4. Test this initial training against a new image
 
 Sanity check: does your new model recognize images that were in its own training set?
 ```sh
@@ -117,7 +121,7 @@ roses 9.38218e-07
 
 **Boo**, that was *not* a dandelion. More like a cologne bottle with a... flower thing. But that wasn't in our classes and Transfer Learning isn't magic.
 
-## 4. The fun begins: tweaking and getting a better retrained model
+## 5. The fun begins: tweaking and getting a better retrained model
 
 Change parameters (including the name of your output) in `sh/retrain.sh`. 
 Observe your progress on Tensorboard, which usually you can see with your browser in [http://localhost:6006](http://localhost:6006)
