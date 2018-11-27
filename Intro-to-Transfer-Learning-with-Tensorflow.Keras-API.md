@@ -8,7 +8,9 @@ Follow these steps... or tinker as you will and ask away. Up to you!
 
 * You have cloned (or downloaded and unzipped) the code in this repo. Notice the root folder will be TransferLearning (i.e. the parent of tf_files).
 
-* You have downloaded a compressed [Mobilenets](https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet_v1.md) model into your $HOME/.keras/models directory, which is where tk.keras (Tensorflow's high-level API & framework will look for it). We can work with the highest accuracy one: [this one](https://github.com/fchollet/deep-learning-models/releases/download/v0.6/mobilenet_1_0_224_tf_no_top.h5).
+* You have downloaded a compressed [Mobilenets](https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet_v1.md) model into your $HOME/.keras/models directory, which is where tk.keras (Tensorflow's high-level API & framework will look for it). We can work with these models:
+** a [very small one](mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_128_no_top.h5), for image size 128, if you don't have a GPU _and_ your CPU is not an i7; 
+** the highest accuracy one: [this one](https://github.com/JonathanCMitchell/mobilenet_v2_keras/releases/download/v1.1/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_224_no_top.h5).
 
 * You have downloaded a new dataset: [flowers](https://www.dropbox.com/s/n257xs7qvnlfik8/split_flowers.tgz?dl=0) 
 * You have extracted the tar file into tf_files/, so now you have the following "one-folder-per-class" structure:
