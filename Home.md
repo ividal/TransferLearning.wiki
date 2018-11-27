@@ -4,7 +4,7 @@ There's several ways you can follow this workshop. It is based around a simple c
 
 Either way, you can go one of two routes:
 
-## 1. Looking but not tinkering
+## 1. Looking & light tinkering
 Start a Tensorboard, run the code in different ways following the guide in this [this same wiki](https://github.com/ividal/TransferLearning/wiki/Intro-to-Transfer-Learning-with-Tensorflow-1.12-(tf.Keras-API)) and see what changing certain parameters does.
 
 
